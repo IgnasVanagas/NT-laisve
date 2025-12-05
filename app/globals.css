@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (hover: hover) and (pointer: fine) {
+  html, body, *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+/* Prevent accidental selection of UI elements which triggers browser popups */
+img, a, button, nav, header, footer, .no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom Scrollbar - Hidden Native, using Custom Component */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+:root {
+  scroll-behavior: smooth;
+}
+
 :root {
   scroll-behavior: smooth;
 }
@@ -11,19 +41,21 @@
 }
 
 body {
-  color: #0f172a;
+  color: #1c1917;
 }
 
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+::selection {
+  background: #c6ad80;
+  color: #fff;
+  cursor: none;
 }
 
 .glass-panel {
-  @apply bg-white/50 backdrop-blur-base border border-white/50 shadow-glass;
+  @apply bg-white/80 backdrop-blur-md border border-sand-200 shadow-sm;
 }
 
 .section-shell {
-  @apply max-w-6xl mx-auto px-6 sm:px-10;
+  @apply max-w-7xl mx-auto px-6 sm:px-10;
 }
 
 .section-shell-wide {
@@ -82,8 +114,62 @@ body {
   -webkit-backdrop-filter: blur(40px);
 }
 
+/* Glass Header Effect */
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 18px 9px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.glass-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+.glass-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
+}
+
 .pill {
   @apply inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs uppercase tracking-[0.15em] text-slate-500;
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.floating-bars {
+  background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.12) 60%),
+    linear-gradient(160deg, rgba(15, 64, 95, 0.06) 20%, transparent 60%),
+    linear-gradient(70deg, rgba(23, 144, 217, 0.08) 10%, transparent 50%);
 }
 
 a {

@@ -17,38 +17,38 @@ const sortedFloors = [...floors].sort((a, b) => b.number - a.number);
 
 const floorPolygons = {
   4: [
-    [312, 280],
+    [0, 280],
     [804, 74],
     [1977, 420],
     [2059, 403],
-    [2152, 434],
-    [2148, 633],
+    [2400, 434],
+    [2400, 633],
     [806, 396],
-    [307, 525]
+    [0, 525]
   ],
   3: [
-    [307, 525], // top-left
+    [0, 525], // top-left
     [806, 396], // top-mid
-    [2148, 633], // top-right
-    [2150, 794], // bottom-right
+    [2400, 633], // top-right
+    [2400, 794], // bottom-right
     [806, 652], // bottom-mid
-    [307, 741] // bottom-left
+    [0, 741] // bottom-left
   ],
   2: [
-    [307, 741], // top-left (matches floor 3 bottom-left)
+    [0, 741], // top-left (matches floor 3 bottom-left)
     [806, 652], // top-mid
-    [2150, 794], // top-right
-    [2155, 960], // bottom-right
+    [2400, 794], // top-right
+    [2400, 960], // bottom-right
     [804, 878], // bottom-mid
-    [307, 938] // bottom-left
+    [0, 938] // bottom-left
   ],
   1: [
-    [307, 938], // top-left (matches floor 2 bottom-left)
+    [0, 938], // top-left (matches floor 2 bottom-left)
     [804, 878], // top-mid
-    [2155, 960], // top-right
-    [2157, 1140], // bottom-right
+    [2400, 960], // top-right
+    [2400, 1140], // bottom-right
     [804, 1161], // bottom-mid
-    [302, 1152] // bottom-left
+    [0, 1152] // bottom-left
   ]
 };
 
@@ -66,8 +66,6 @@ function FloorOverlay({ polygons, baseSize, floors, hoveredFloor, onHover, onSel
     <svg
       viewBox={`0 0 ${baseSize.width} ${baseSize.height}`}
       className="absolute inset-0 z-[1] h-full w-full pointer-events-auto"
-      preserveAspectRatio="xMidYMid slice"
-      onMouseLeave={() => onHover(null)}
     >
       {Object.entries(polygons).map(([num, points]) => {
         const floorNum = Number(num);
@@ -95,42 +93,54 @@ function FloorOverlay({ polygons, baseSize, floors, hoveredFloor, onHover, onSel
 
 function FloorPins({ floors, hoveredFloor, onSelect, onHover, isHovering }) {
   return (
-    <div className="absolute inset-4 z-[2]">
+    <div className="absolute inset-0 z-[2] pointer-events-none">
       {floors.map((floor) => {
         const isHover = hoveredFloor?.number === floor.number;
+        if (!isHover) return null;
+
         const topPos = floorPositions[floor.number] || "10%";
         const freeCount = floor.apartments.filter((a) => a.status === "laisvas").length;
+        const reservedCount = floor.apartments.filter((a) => a.status === "rezervuotas").length;
+        const soldCount = floor.apartments.filter((a) => a.status === "parduotas").length;
+
         return (
-          <div key={floor.number}>
-            {isHover && (
-              <motion.div
-                layout
-                className="absolute left-3 right-3 rounded-xl border border-white/30 bg-white/12"
-                style={{ top: topPos, height: "14%" }}
-                initial={{ opacity: 0.3 }}
-                animate={{ opacity: 0.6 }}
-              />
-            )}
-            <motion.button
-              whileHover={{ scale: 1.01, x: -2 }}
-              onMouseEnter={() => onHover(floor)}
-              onMouseLeave={() => onHover(null)}
-              onClick={() => onSelect(floor)}
-              className={`group absolute right-4 flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left backdrop-blur-base transition ${
-                isHover ? "bg-white/85 border-white/70 shadow-lg shadow-accent-900/20" : "bg-white/20 border-white/50"
-              }`}
-              style={{ top: topPos }}
-            >
-              <div className="flex items-center gap-3 text-slate-900">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent-500 shadow shadow-accent-500/40" />
-                <div>
-                  <p className="text-base font-semibold">{floor.number} aukštas</p>
-                  <p className="text-xs text-slate-600">laisvi: {freeCount}</p>
+          <motion.div
+            key={floor.number}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="absolute left-[10%] md:left-[20%] bg-white/95 backdrop-blur-sm rounded-lg shadow-xl p-5 pointer-events-auto cursor-pointer min-w-[200px] border border-slate-100"
+            style={{ top: topPos, transform: 'translateY(-25%)' }}
+            onClick={() => onSelect(floor)}
+          >
+            <div className="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
+              <h3 className="text-2xl font-display font-bold text-slate-900">{floor.number} Aukštas</h3>
+              <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+            <div className="space-y-1 text-sm text-slate-600">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-3 bg-emerald-500 rounded-full"></div>
+                  <span>Laisvi</span>
                 </div>
+                <span className="font-medium text-slate-900">{freeCount}</span>
               </div>
-              <div className="text-xs text-slate-600">viso: {floor.total}</div>
-            </motion.button>
-          </div>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-3 bg-amber-500 rounded-full"></div>
+                  <span>Rezervuoti</span>
+                </div>
+                <span className="font-medium text-slate-900">{reservedCount}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-3 bg-red-500 rounded-full"></div>
+                  <span>Parduoti</span>
+                </div>
+                <span className="font-medium text-slate-900">{soldCount}</span>
+              </div>
+            </div>
+          </motion.div>
         );
       })}
     </div>
@@ -153,8 +163,7 @@ export default function FloorsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white/70 to-accent-50/40">
-      <FloorsTopBar />
+    <main className="min-h-screen bg-gradient-to-b from-white/70 to-accent-50/40 pt-24">
       <section className="section-shell-wide pt-14 pb-20 lg:pt-20 lg:pb-24 space-y-10">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="space-y-3">
@@ -174,9 +183,9 @@ export default function FloorsPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-[30px] border border-white/80 bg-white/75 shadow-xl shadow-accent-900/10 p-6 lg:p-10">
+          <div className="w-full max-w-[1600px] mx-auto">
             <div
-              className="relative h-[720px] rounded-2xl bg-slate-900 overflow-hidden shadow-2xl shadow-accent-900/20 border border-slate-800/60"
+              className="relative w-full aspect-[2400/1512] rounded-2xl bg-slate-900 overflow-hidden shadow-2xl shadow-accent-900/20 border border-slate-800/60"
               onMouseEnter={() => setIsHovering(true)}
               onMouseLeave={() => {
                 setIsHovering(false);
@@ -184,9 +193,9 @@ export default function FloorsPage() {
               }}
             >
               <img
-                src="/uploads/VAS0001-copy-1.jpg"
+                src="/uploads/apartment.png"
                 alt="Pastato fasadas"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-slate-900/60" />
               <div className="absolute inset-3 rounded-xl border border-white/10 pointer-events-none" />
@@ -226,40 +235,4 @@ function StatCard({ label, value, subtle }) {
   );
 }
 
-function FloorsTopBar() {
-  const links = [
-    { href: "/", label: "Pagrindinis" },
-    { href: "/#apie", label: "Apie projektą" },
-    { href: "/#vieta", label: "Vieta" },
-    { href: "/#galerija", label: "Galerija" },
-    { href: "/#kontaktai", label: "Kontaktai" }
-  ];
-  return (
-    <header className="sticky top-0 z-30 backdrop-blur-base bg-white/80 border-b border-white/60">
-      <div className="section-shell-wide flex items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-accent-400 to-slate-900 shadow-lg shadow-accent-900/20 flex items-center justify-center text-white font-bold">
-            N
-          </div>
-          <div>
-            <p className="text-sm uppercase tracking-[0.18em] text-slate-500">NT Marijampolė</p>
-            <p className="text-slate-900 font-semibold">Projektas</p>
-          </div>
-        </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm text-slate-600">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-slate-900 transition">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <Link
-          href="/aukstai"
-          className="rounded-full bg-slate-900 px-4 py-2.5 text-white text-sm shadow-lg shadow-slate-900/20"
-        >
-          Rinktis butą
-        </Link>
-      </div>
-    </header>
-  );
-}
+

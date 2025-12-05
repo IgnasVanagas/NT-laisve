@@ -10,6 +10,22 @@ module.exports = {
         sans: ["var(--font-manrope)", "Inter", "system-ui", "sans-serif"]
       },
       colors: {
+        sand: {
+          50: "#fdfcf8",
+          100: "#f9f6ef",
+          200: "#f0eadd",
+          300: "#e6dbc3",
+          400: "#d6c4a0",
+          500: "#c6ad80",
+          600: "#b89b6b",
+          700: "#9a7f55",
+          800: "#7f6848",
+          900: "#68553d",
+        },
+        stone: {
+          800: "#292524",
+          900: "#1c1917",
+        },
         accent: {
           50: "#e6f7ff",
           100: "#c2ebff",
