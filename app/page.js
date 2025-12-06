@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Map from "./components/Map";
 
 // Placeholder components for icons
 const IconCheck = () => (
@@ -130,12 +131,8 @@ export default function HomePage() {
       <section id="vieta" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div className="order-2 md:order-1 relative h-[500px] bg-stone-100 rounded-3xl overflow-hidden">
-               <img 
-                src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?q=80&w=2626&auto=format&fit=crop" 
-                alt="Location" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <div className="order-2 md:order-1 relative h-[500px] bg-stone-100 rounded-3xl overflow-hidden shadow-lg">
+               <Map />
             </div>
             <div className="order-1 md:order-2">
               <p className="text-sand-600 uppercase tracking-widest text-sm mb-4">Vieta mieste</p>
@@ -230,7 +227,7 @@ export default function HomePage() {
             <div>
               <h5 className="text-sm uppercase tracking-widest text-stone-500 mb-6">Kontaktai</h5>
               <ul className="space-y-4 text-stone-300">
-                <li>Laisvės al. 100, Kaunas</li>
+                <li>Laisvės al. 72b, Kaunas</li>
                 <li>+370 600 00000</li>
                 <li>info@ntlaisve.lt</li>
               </ul>

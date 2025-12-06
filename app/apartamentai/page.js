@@ -31,7 +31,7 @@ const Footer = () => (
         <div>
           <h5 className="text-sm uppercase tracking-widest text-stone-500 mb-6">Kontaktai</h5>
           <ul className="space-y-4 text-stone-300">
-            <li>Laisvės al. 100, Kaunas</li>
+            <li>Laisvės al. 72b, Kaunas</li>
             <li>+370 600 00000</li>
             <li>info@ntlaisve.lt</li>
           </ul>
