@@ -1,6 +1,62 @@
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap');
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Extralight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/uploads/clash-display-font-1765340197-0/ClashDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl {
+    font-family: 'Clash Display', sans-serif;
+  }
+}
 
 @media (hover: hover) and (pointer: fine) {
   html, body, *, *::before, *::after {
@@ -45,7 +101,7 @@ body {
 }
 
 ::selection {
-  background: #c6ad80;
+  background: #B1330D;
   color: #fff;
   cursor: none;
 }
@@ -125,45 +181,16 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 rgba(255, 255, 255, 0.2),
     inset 0 0 18px 9px rgba(255, 255, 255, 0.5);
-  overflow: hidden;
 }
 
-.glass-header::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.8),
-    transparent
-  );
-}
 
-.glass-header::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.8),
-    transparent,
-    rgba(255, 255, 255, 0.3)
-  );
-}
 
 .pill {
   @apply inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs uppercase tracking-[0.15em] text-slate-500;
 }
 
 .font-display {
-  font-family: var(--font-display), "Times New Roman", serif;
+  font-family: 'Clash Display', sans-serif;
 }
 
 .floating-bars {

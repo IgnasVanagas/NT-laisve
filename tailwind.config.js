@@ -7,7 +7,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-manrope)", "Inter", "system-ui", "sans-serif"]
+        sans: ["'General Sans'", "sans-serif"],
+        display: ["'Clash Display'", "sans-serif"],
       },
       colors: {
         sand: {
@@ -26,6 +27,8 @@ module.exports = {
           800: "#292524",
           900: "#1c1917",
         },
+        primary: "#B1330D",
+        cream: "#F2ECDA",
         accent: {
           50: "#e6f7ff",
           100: "#c2ebff",

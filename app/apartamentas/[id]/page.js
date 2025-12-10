@@ -19,10 +19,10 @@ export default function ApartmentPage({ params }) {
 
   if (!apartment) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-cream">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-slate-900">Apartamentas nerastas</h1>
-          <Link href="/" className="mt-4 inline-block text-accent-600 hover:underline">
+          <Link href="/" className="mt-4 inline-block text-primary hover:underline">
             Grįžti į pagrindinį
           </Link>
         </div>
@@ -31,7 +31,7 @@ export default function ApartmentPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20 pt-24">
+    <div className="min-h-screen bg-cream pb-20 pt-24">
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column: Images */}
@@ -56,17 +56,17 @@ export default function ApartmentPage({ params }) {
           <div className="space-y-8">
             <div>
               <div className="flex items-center gap-4 mb-4">
-                <span className="inline-flex items-center rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white">
+                <span className="inline-flex items-center rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white">
                   {apartment.floorNumber} aukštas
                 </span>
                 <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium capitalize
-                  ${apartment.status === 'laisvas' ? 'bg-accent-100 text-accent-800' : 
+                  ${apartment.status === 'laisvas' ? 'bg-emerald-100 text-emerald-700' : 
                     apartment.status === 'rezervuotas' ? 'bg-amber-100 text-amber-800' : 
                     'bg-slate-200 text-slate-700'}`}>
                   {apartment.status}
                 </span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-2">
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-2">
                 Apartamentas {apartment.number}
               </h1>
               <p className="text-xl text-slate-600">{apartment.description}</p>
@@ -88,11 +88,11 @@ export default function ApartmentPage({ params }) {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-4">Privalumai</h3>
+              <h3 className="text-lg font-display font-semibold text-slate-900 mb-4">Privalumai</h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {apartment.benefits.map((benefit, index) => (
                   <li key={index} className="flex items-center gap-2 text-slate-700">
-                    <svg className="w-5 h-5 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {benefit}
@@ -102,7 +102,7 @@ export default function ApartmentPage({ params }) {
             </div>
 
             <div className="pt-8 border-t border-slate-200">
-              <button className="w-full rounded-full bg-slate-900 px-8 py-4 text-lg font-medium text-white hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20">
+              <button className="w-full rounded-full bg-primary px-8 py-4 text-lg font-medium text-white hover:bg-stone-900 transition-colors shadow-lg shadow-primary/20">
                 Susisiekti dėl apžiūros
               </button>
             </div>

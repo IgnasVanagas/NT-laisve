@@ -1,10 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { floorInventory } from "../../data/inventory";
+
+const statusTone = {
+  laisvas: {
+    fill: "fill-emerald-500",
+    border: "stroke-emerald-500",
+    badge: "bg-emerald-100 text-emerald-700"
+  },
+  rezervuotas: {
+    fill: "fill-amber-200",
+    border: "stroke-amber-700",
+    badge: "bg-amber-100 text-amber-800"
+  },
+  parduotas: {
+    fill: "fill-slate-200",
+    border: "stroke-slate-600",
+    badge: "bg-slate-200 text-slate-700"
+  }
+};
 
 // --- Shared Components (Header/Footer) ---
 // Ideally these should be in /components, but defining here for standalone page creation as requested.
@@ -14,13 +33,20 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
         <div className="col-span-1 md:col-span-2">
-          <h4 className="text-2xl font-display mb-6">NT LAISVĖ</h4>
+          <div className="relative w-48 h-16 mb-6">
+            <Image
+              src="/uploads/Logo-B-AN.png"
+              alt="Alėjos namai"
+              fill
+              className="object-contain object-left"
+            />
+          </div>
           <p className="text-stone-400 max-w-sm">
             Išskirtiniai apartamentai miesto širdyje tiems, kurie vertina kokybę ir ramybę.
           </p>
         </div>
         <div>
-          <h5 className="text-sm uppercase tracking-widest text-stone-500 mb-6">Navigacija</h5>
+          <h5 className="text-sm font-sans uppercase tracking-widest text-stone-500 mb-6">Navigacija</h5>
           <ul className="space-y-4 text-stone-300">
             <li><Link href="/apartamentai" className="hover:text-white transition-colors">Apartamentai</Link></li>
             <li><Link href="/#apie" className="hover:text-white transition-colors">Apie projektą</Link></li>
@@ -29,16 +55,16 @@ const Footer = () => (
           </ul>
         </div>
         <div>
-          <h5 className="text-sm uppercase tracking-widest text-stone-500 mb-6">Kontaktai</h5>
+          <h5 className="text-sm font-sans uppercase tracking-widest text-stone-500 mb-6">Kontaktai</h5>
           <ul className="space-y-4 text-stone-300">
             <li>Laisvės al. 72b, Kaunas</li>
             <li>+370 600 00000</li>
-            <li>info@ntlaisve.lt</li>
+            <li>info@alejosnamai.lt</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-stone-500">
-        <p>&copy; 2025 NT Laisvė. Visos teisės saugomos.</p>
+        <p>&copy; 2025 Alėjos namai. Visos teisės saugomos.</p>
       </div>
     </div>
   </footer>
@@ -75,7 +101,7 @@ export default function ApartmentsPage() {
   }, [allApartments, floorRange, areaRange, roomRange, onlyFree]);
 
   return (
-    <main className="bg-[#f0f2f5] min-h-screen flex flex-col font-sans text-stone-800 pt-24">
+    <main className="bg-cream min-h-screen flex flex-col font-sans text-stone-800 pt-24">
       
       <BuildingVisualizer allApartments={allApartments} />
 
@@ -114,7 +140,7 @@ export default function ApartmentsPage() {
             {/* Top Controls */}
             <div className="flex flex-wrap items-center gap-6">
               <label className="flex items-center gap-3 cursor-pointer select-none">
-                <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${onlyFree ? 'bg-blue-700 border-blue-700' : 'bg-white border-slate-300'}`}>
+                <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${onlyFree ? 'bg-primary border-primary' : 'bg-white border-slate-300'}`}>
                   {onlyFree && <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>}
                 </div>
                 <input type="checkbox" checked={onlyFree} onChange={(e) => setOnlyFree(e.target.checked)} className="hidden" />
@@ -127,7 +153,7 @@ export default function ApartmentsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#1e40af] text-white text-sm font-medium">
+                    <tr className="bg-primary text-white text-sm font-medium">
                       <th className="px-6 py-4">Apartamentų nr.</th>
                       <th className="px-6 py-4">Aukštas</th>
                       <th className="px-6 py-4">Kambarių sk.</th>
@@ -140,22 +166,34 @@ export default function ApartmentsPage() {
                   <tbody className="text-sm">
                     <AnimatePresence>
                       {filteredApartments.map((apt) => {
-                        const isSold = apt.status === "parduotas" || apt.status === "rezervuotas";
+                        const isSold = apt.status === "parduotas";
+                        const isReserved = apt.status === "rezervuotas";
                         return (
                           <motion.tr 
                             key={apt.id}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className={`border-b border-slate-100 hover:bg-slate-50 transition-colors ${isSold ? 'bg-[#ebdcd9]' : 'bg-white'}`}
+                            onClick={() => !isSold && router.push(`/apartamentas/${apt.id}`)}
+                            className={`border-b border-slate-100 transition-colors cursor-pointer ${
+                              isSold 
+                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed' 
+                                : isReserved
+                                  ? 'bg-amber-50/50 hover:bg-amber-50'
+                                  : 'bg-white hover:bg-slate-50'
+                            }`}
                           >
-                            <td className="px-6 py-4 font-medium text-slate-900">{apt.number}</td>
-                            <td className="px-6 py-4 text-slate-700">{apt.floor}</td>
-                            <td className="px-6 py-4 text-slate-700">{apt.rooms}</td>
-                            <td className="px-6 py-4 text-slate-700">{apt.area}</td>
-                            <td className="px-6 py-4 text-slate-700">{apt.balcony ? apt.balcony.replace('Balkonas ', '').replace(' m²', '') : '-'}</td>
-                            <td className="px-6 py-4 text-slate-700">{apt.tags.includes('terasa') ? 'Taip' : '-'}</td>
-                            <td className="px-6 py-4 font-medium text-slate-900 capitalize">{apt.status}</td>
+                            <td className={`px-6 py-4 font-medium ${isSold ? 'text-slate-500' : 'text-slate-900'}`}>{apt.number}</td>
+                            <td className="px-6 py-4">{apt.floor}</td>
+                            <td className="px-6 py-4">{apt.rooms}</td>
+                            <td className="px-6 py-4">{apt.area}</td>
+                            <td className="px-6 py-4">{apt.balcony ? apt.balcony.replace('Balkonas ', '').replace(' m²', '') : '-'}</td>
+                            <td className="px-6 py-4">{apt.tags.includes('terasa') ? 'Taip' : '-'}</td>
+                            <td className="px-6 py-4 font-medium capitalize">
+                              <span className={`inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-xs font-medium ${statusTone[apt.status]?.badge} ${isSold ? 'opacity-75' : ''}`}>
+                                {apt.status}
+                              </span>
+                            </td>
                           </motion.tr>
                         );
                       })}
@@ -254,7 +292,7 @@ function BuildingVisualizer({ allApartments }) {
               <polygon
                 key={num}
                 points={pointString}
-                fill={isHover ? "rgba(23,144,217,0.35)" : "rgba(255,255,255,0.04)"}
+                fill={isHover ? "rgba(177, 51, 13, 0.35)" : "rgba(255,255,255,0.04)"}
                 stroke={isHover ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.08)"}
                 strokeWidth={isHover ? 8 : 2}
                 className="cursor-pointer transition-all duration-150"
@@ -268,19 +306,14 @@ function BuildingVisualizer({ allApartments }) {
 
         {/* Tooltips / Pins */}
         <div className="absolute inset-0 z-[2] pointer-events-none">
-          {Object.keys(floorPolygons).map((floorNumStr) => {
-             const floorNum = Number(floorNumStr);
-             const isHover = activeFloor === floorNum;
-             if (!isHover) return null;
-             
-             const stats = floorStats[floorNum] || { laisvi: 0, rezervuoti: 0, parduoti: 0 };
-
-             return (
+          <AnimatePresence>
+            {activeFloor && (
               <motion.div
-                key={floorNum}
+                key="tooltip"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.15 }}
                 className="absolute bg-white rounded-xl shadow-xl p-6 pointer-events-none min-w-[220px] z-50"
                 style={{ 
                   left: mousePos.x + 20, 
@@ -288,33 +321,40 @@ function BuildingVisualizer({ allApartments }) {
                   transform: 'translateY(-50%)' 
                 }}
               >
-                <h3 className="text-3xl font-light text-slate-900 mb-4">{floorNum} Aukštas</h3>
-                <div className="space-y-3 text-base">
-                  <div className="flex items-center justify-between gap-8">
-                    <div className="flex items-center gap-3">
-                      <div className="w-0.5 h-4 bg-emerald-500"></div>
-                      <span className="text-slate-600">Laisvi</span>
-                    </div>
-                    <span className="font-medium text-slate-900">{stats.laisvi}</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-8">
-                    <div className="flex items-center gap-3">
-                      <div className="w-0.5 h-4 bg-amber-500"></div>
-                      <span className="text-slate-600">Rezervuoti</span>
-                    </div>
-                    <span className="font-medium text-slate-900">{stats.rezervuoti}</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-8">
-                    <div className="flex items-center gap-3">
-                      <div className="w-0.5 h-4 bg-red-500"></div>
-                      <span className="text-slate-600">Parduoti</span>
-                    </div>
-                    <span className="font-medium text-slate-900">{stats.parduoti}</span>
-                  </div>
-                </div>
+                {(() => {
+                  const stats = floorStats[activeFloor] || { laisvi: 0, rezervuoti: 0, parduoti: 0 };
+                  return (
+                    <>
+                      <h3 className="text-3xl font-light text-slate-900 mb-4">{activeFloor} Aukštas</h3>
+                      <div className="space-y-3 text-base">
+                        <div className="flex items-center justify-between gap-8">
+                          <div className="flex items-center gap-3">
+                            <div className="w-0.5 h-4 bg-emerald-500"></div>
+                            <span className="text-slate-600">Laisvi</span>
+                          </div>
+                          <span className="font-medium text-slate-900">{stats.laisvi}</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-8">
+                          <div className="flex items-center gap-3">
+                            <div className="w-0.5 h-4 bg-amber-500"></div>
+                            <span className="text-slate-600">Rezervuoti</span>
+                          </div>
+                          <span className="font-medium text-slate-900">{stats.rezervuoti}</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-8">
+                          <div className="flex items-center gap-3">
+                            <div className="w-0.5 h-4 bg-red-500"></div>
+                            <span className="text-slate-600">Parduoti</span>
+                          </div>
+                          <span className="font-medium text-slate-900">{stats.parduoti}</span>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
               </motion.div>
-             );
-          })}
+            )}
+          </AnimatePresence>
         </div>
        </div>
     </section>
@@ -331,14 +371,14 @@ function RangeSlider({ label, min, max, value, onChange }) {
   return (
     <div className="w-full">
       <div className="flex justify-between items-center mb-10">
-        <span className="text-[#1e40af] font-medium text-sm">{label}</span>
+        <span className="text-primary font-medium text-sm">{label}</span>
       </div>
       
       <div className="relative h-5 mb-6">
         {/* Track */}
         <div className="absolute top-1/2 left-0 right-0 h-1 bg-slate-200 rounded-full -translate-y-1/2"></div>
         <div 
-          className="absolute top-1/2 h-1 bg-[#1e40af] rounded-full -translate-y-1/2"
+          className="absolute top-1/2 h-1 bg-primary rounded-full -translate-y-1/2"
           style={{ left: `${getPercent(minVal)}%`, right: `${100 - getPercent(maxVal)}%` }}
         ></div>
 
@@ -349,7 +389,7 @@ function RangeSlider({ label, min, max, value, onChange }) {
             const val = Math.min(Number(event.target.value), maxVal - 1);
             onChange([val, maxVal]);
           }}
-          className="absolute top-1/2 left-0 w-full -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#1e40af] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:relative [&::-webkit-slider-thumb]:z-20"
+          className="absolute top-1/2 left-0 w-full -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:relative [&::-webkit-slider-thumb]:z-20"
         />
         <input 
           type="range" min={min} max={max} value={maxVal}
@@ -357,18 +397,18 @@ function RangeSlider({ label, min, max, value, onChange }) {
             const val = Math.max(Number(event.target.value), minVal + 1);
             onChange([minVal, val]);
           }}
-          className="absolute top-1/2 left-0 w-full -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#1e40af] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:relative [&::-webkit-slider-thumb]:z-20"
+          className="absolute top-1/2 left-0 w-full -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:relative [&::-webkit-slider-thumb]:z-20"
         />
         
         {/* Value Labels */}
         <div 
-          className="absolute -top-9 px-2 py-1 bg-[#1e40af] text-white text-xs font-bold rounded min-w-[24px] text-center transition-all shadow-sm"
+          className="absolute -top-9 px-2 py-1 bg-primary text-white text-xs font-bold rounded min-w-[24px] text-center transition-all shadow-sm"
           style={{ left: `${getPercent(minVal)}%`, transform: 'translateX(-50%)' }}
         >
           {minVal}
         </div>
         <div 
-          className="absolute -top-9 px-2 py-1 bg-[#1e40af] text-white text-xs font-bold rounded min-w-[24px] text-center transition-all shadow-sm"
+          className="absolute -top-9 px-2 py-1 bg-primary text-white text-xs font-bold rounded min-w-[24px] text-center transition-all shadow-sm"
           style={{ left: `${getPercent(maxVal)}%`, transform: 'translateX(-50%)' }}
         >
           {maxVal}

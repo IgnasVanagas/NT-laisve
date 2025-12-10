@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 
 export default function Cursor() {
   const [isHovering, setIsHovering] = useState(false);
@@ -10,12 +10,10 @@ export default function Cursor() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Smooth spring animation for the follower
-  const springConfig = { damping: 25, stiffness: 150, mass: 0.5 };
-  const cursorX = useSpring(mouseX, springConfig);
-  const cursorY = useSpring(mouseY, springConfig);
-
   useEffect(() => {
+    // Only show on devices with fine pointer (mouse)
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
     const moveCursor = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -49,35 +47,18 @@ export default function Cursor() {
   if (!isVisible) return null;
 
   return (
-    <>
-      {/* Main Dot */}
-      <motion.div
-        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-      />
-      
-      {/* Trailing Circle */}
-      <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-white rounded-full pointer-events-none z-[9998] mix-blend-difference"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: isHovering ? 1.5 : 1,
-          opacity: isHovering ? 1 : 1,
-          backgroundColor: isHovering ? "rgba(255, 255, 255, 1)" : "transparent",
-          mixBlendMode: "difference"
-        }}
-        transition={{ duration: 0.2 }}
-      />
-    </>
+    <motion.div
+      className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+      style={{
+        x: mouseX,
+        y: mouseY,
+        translateX: "-50%",
+        translateY: "-50%",
+      }}
+      animate={{
+        scale: isHovering ? 4 : 1,
+      }}
+      transition={{ duration: 0.2, ease: "easeInOut" }}
+    />
   );
 }

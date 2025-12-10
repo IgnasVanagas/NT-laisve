@@ -21,7 +21,7 @@ const mapOptions = {
   styles: [
     {
       "elementType": "geometry",
-      "stylers": [{ "color": "#f5f5f4" }] // stone-100/sand-50
+      "stylers": [{ "color": "#F2ECDA" }] // cream
     },
     {
       "elementType": "labels.icon",
@@ -33,7 +33,7 @@ const mapOptions = {
     },
     {
       "elementType": "labels.text.stroke",
-      "stylers": [{ "color": "#f5f5f4" }]
+      "stylers": [{ "color": "#F2ECDA" }]
     },
     {
       "featureType": "administrative.land_parcel",
@@ -114,22 +114,13 @@ export default function Map() {
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "" // Fallback to empty string if not set
   });
 
-  const markerIcon = useMemo(() => ({
-    path: "M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z M -2,-30 a 2,2 0 1,1 4,0 2,2 0 1,1 -4,0",
-    fillColor: "#1c1917", // stone-900
-    fillOpacity: 1,
-    strokeWeight: 2,
-    strokeColor: "#ffffff",
-    scale: 1.5,
-  }), []);
-
-  const shadowIcon = useMemo(() => ({
-    path: "M 0,0 m -8,0 a 8,3 0 1,0 16,0 a 8,3 0 1,0 -16,0",
-    fillColor: "#000000",
-    fillOpacity: 0.2,
-    strokeWeight: 0,
-    scale: 1.5,
-  }), []);
+  const markerIcon = useMemo(() => {
+    if (!isLoaded) return null;
+    return {
+      url: "/uploads/Pinpoint-AN.png",
+      scaledSize: new window.google.maps.Size(60, 82)
+    };
+  }, [isLoaded]);
 
   if (!isLoaded) {
     return (
@@ -146,7 +137,6 @@ export default function Map() {
       zoom={15}
       options={mapOptions}
     >
-      <Marker position={center} icon={shadowIcon} zIndex={1} />
       <Marker position={center} icon={markerIcon} zIndex={2} />
     </GoogleMap>
   );

@@ -9,9 +9,9 @@ import { floorInventory } from "../../../data/inventory";
 
 const statusTone = {
   laisvas: {
-    fill: "fill-accent-300",
-    border: "stroke-accent-700",
-    badge: "bg-accent-100 text-accent-800"
+    fill: "fill-emerald-500",
+    border: "stroke-emerald-500",
+    badge: "bg-emerald-100 text-emerald-700"
   },
   rezervuotas: {
     fill: "fill-amber-200",
@@ -40,7 +40,7 @@ export default function FloorPage({ params }) {
         <div className="rounded-3xl bg-white/80 backdrop-blur-base border border-white/80 p-10 text-center">
           <p className="text-2xl font-semibold text-slate-900">Aukštas nerastas</p>
           <p className="text-slate-600 mt-2">Pasirinktas aukštas neegzistuoja. Grįžkite ir pasirinkite kitą.</p>
-          <Link href="/" className="mt-6 inline-flex rounded-full bg-accent-500 px-5 py-3 text-white">
+          <Link href="/" className="mt-6 inline-flex rounded-full bg-primary px-5 py-3 text-white hover:bg-stone-900 transition-colors">
             Grįžti į pagrindinį
           </Link>
         </div>
@@ -65,7 +65,7 @@ export default function FloorPage({ params }) {
       <div className="section-shell-wide pt-10 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-slate-600">
-            <Link href="/" className="text-slate-900 font-medium hover:text-accent-600">
+            <Link href="/" className="text-slate-900 font-medium hover:text-primary transition-colors">
               Pagrindinis
             </Link>
             <span>→</span>
@@ -73,17 +73,17 @@ export default function FloorPage({ params }) {
           </div>
           <button
             onClick={() => router.push("/aukstai")}
-            className="rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm text-slate-700 shadow"
+            className="rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm text-slate-700 shadow hover:text-primary transition-colors"
           >
             ← Grįžti prie pastato
           </button>
         </div>
 
-        <div className="rounded-3xl border border-white/80 bg-white/75 p-6 md:p-8 shadow-xl shadow-accent-900/10">
+        <div className="rounded-3xl border border-white/80 bg-white/75 p-6 md:p-8 shadow-xl shadow-primary/10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.18em] text-slate-500">Aukšto peržiūra</p>
-              <h1 className="text-3xl md:text-4xl font-semibold text-slate-900">Aukštas {floor.number}</h1>
+              <h1 className="text-3xl md:text-4xl font-display font-semibold text-slate-900">Aukštas {floor.number}</h1>
               <p className="text-slate-600">
                 {floor.title} · {floor.apartments.length} butai ·{" "}
                 {floor.apartments.filter((a) => a.status === "laisvas").length} laisvi
@@ -116,7 +116,7 @@ export default function FloorPage({ params }) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-900 text-white text-sm font-medium">
+                <tr className="bg-primary text-white text-sm font-medium">
                   <th className="px-6 py-4">Apartamentų nr.</th>
                   <th className="px-6 py-4">Kambarių sk.</th>
                   <th className="px-6 py-4">Plotas, m²</th>
@@ -309,7 +309,7 @@ function FloorPlan({ floor, activeApartment, setActiveApartment, onOpenForm, onA
 
             <button
               onClick={() => onOpenForm?.()}
-              className="w-full rounded-full bg-accent-500 px-5 py-3 text-white shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5"
+              className="w-full rounded-full bg-primary px-5 py-3 text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5"
             >
               Registruotis konsultacijai
             </button>
