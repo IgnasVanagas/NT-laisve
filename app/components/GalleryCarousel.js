@@ -32,7 +32,7 @@ export default function GalleryCarousel() {
           {images.map((src, index) => (
             <div 
               key={index} 
-              className="min-w-[80vw] md:min-w-[600px] h-[50vh] md:h-[500px] relative rounded-3xl overflow-hidden bg-stone-200 shadow-lg"
+              className="min-w-[80vw] md:min-w-[600px] h-[50vh] md:h-[500px] relative overflow-hidden bg-stone-200 shadow-lg"
             >
               <img 
                 src={src} 

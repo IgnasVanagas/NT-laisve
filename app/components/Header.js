@@ -2,83 +2,97 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { scrollY } = useScroll();
-  
-  // Animation values
-  // Map scroll to percentage [-20, 100] to ensure it starts fully white (gradient below view)
-  // Increased range to [0, 80] for a smoother, slower transition
-  const progress = useTransform(scrollY, [0, 80], [-20, 100]);
-  const maskEnd = useTransform(progress, p => p + 20);
-  
-  const glassMask = useMotionTemplate`linear-gradient(to top, black ${progress}%, transparent ${maskEnd}%)`;
-  const whiteMask = useMotionTemplate`linear-gradient(to top, transparent ${progress}%, black ${maskEnd}%)`;
-  
-  const textColor = useTransform(scrollY, [0, 100], ["rgba(28, 25, 23, 1)", "rgba(28, 25, 23, 1)"]); // Always dark
-  const logoFilter = useTransform(scrollY, [0, 100], ["brightness(1) invert(0)", "brightness(1) invert(0)"]); // Always original
-  const buttonBg = useTransform(scrollY, [0, 100], ["rgba(177, 51, 13, 1)", "rgba(177, 51, 13, 1)"]); // Always primary
-  const buttonText = useTransform(scrollY, [0, 100], ["rgba(255, 255, 255, 1)", "rgba(255, 255, 255, 1)"]); // Always white
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    // Check initial scroll
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <nav
-      className="fixed z-50 left-0 right-0 top-6 mx-auto w-[95%] max-w-7xl rounded-2xl overflow-hidden"
+      className={`fixed z-50 left-0 right-0 mx-auto transition-all duration-500 ease-in-out overflow-hidden ${
+        isScrolled 
+          ? "top-6 w-[95%] max-w-7xl rounded-full shadow-sm" 
+          : "top-0 w-full rounded-none shadow-none"
+      }`}
     >
-      {/* White Background (fades out from bottom) */}
-      <motion.div 
-        style={{ 
-          maskImage: whiteMask,
-          WebkitMaskImage: whiteMask
-        }}
-        className="absolute inset-0 bg-white"
-      />
+      {/* White Background */}
+      <div className={`absolute inset-0 bg-white transition-opacity duration-500 ${
+        isScrolled ? "opacity-100" : "opacity-0"
+      }`} />
 
-      {/* Glass Background (fades in from bottom) */}
-      <motion.div 
-        style={{ 
-          maskImage: glassMask,
-          WebkitMaskImage: glassMask
-        }}
-        className="absolute inset-0 glass-effect"
-      />
+      {/* Gradient background for readability when transparent */}
+      <div className={`absolute inset-0 bg-gradient-to-b from-black/50 to-transparent transition-opacity duration-500 pointer-events-none ${
+        isScrolled ? "opacity-0" : "opacity-100"
+      }`} />
 
-      <div className="w-full px-8 h-20 flex items-center justify-between relative z-10">
+      <div className={`w-full px-8 flex items-center justify-between relative z-10 transition-all duration-500 ${
+        isScrolled ? "h-20" : "h-24"
+      }`}>
         <Link href="/" className="relative w-48 h-16">
-          <motion.div style={{ filter: logoFilter }} className="relative w-full h-full">
+          <div className="relative w-full h-full">
+             {/* Show White Logo when not scrolled */}
+             <Image
+              src="/uploads/Logo-B-AN.png"
+              alt="Alėjos namai"
+              fill
+              className={`object-contain object-left transition-opacity duration-500 ${
+                isScrolled ? "opacity-0" : "opacity-100"
+              }`}
+              priority
+            />
+            {/* Show Dark Logo when scrolled */}
             <Image
               src="/uploads/Logo-S-AN.png"
               alt="Alėjos namai"
               fill
-              className="object-contain object-left"
+              className={`object-contain object-left transition-opacity duration-500 ${
+                isScrolled ? "opacity-100" : "opacity-0"
+              }`}
               priority
             />
-          </motion.div>
+          </div>
         </Link>
         
         <div className="hidden md:flex items-center space-x-8 text-sm font-sans font-medium uppercase tracking-wider transition-colors duration-300">
-          <motion.div style={{ color: textColor }} className="flex space-x-8">
+          <div className={`flex space-x-8 transition-colors duration-500 ${
+            isScrolled ? "text-stone-900" : "text-white"
+          }`}>
             <Link href="/apartamentai" className="hover:opacity-70 transition-opacity">Apartamentai</Link>
             <Link href="#apie" className="hover:opacity-70 transition-opacity">Apie projektą</Link>
             <Link href="#vieta" className="hover:opacity-70 transition-opacity">Vieta</Link>
             <Link href="#kontaktai" className="hover:opacity-70 transition-opacity">Kontaktai</Link>
-          </motion.div>
-          <Link href="#susisiekti">
-            <motion.span 
-              style={{ backgroundColor: buttonBg, color: buttonText }}
-              className="px-6 py-3 rounded-full transition-colors hover:opacity-90"
+            <Link href="#kontaktai" className="hover:opacity-70 transition-opacity">Susisiekti</Link>
+          </div>
+          <Link href="/apartamentai">
+            <span 
+              className={`px-6 py-3 rounded-full transition-all duration-500 hover:opacity-90 ${
+                isScrolled 
+                  ? "bg-primary text-white" 
+                  : "bg-white text-stone-900 hover:bg-primary hover:text-white"
+              }`}
             >
-              Susisiekti
-            </motion.span>
+              Rinktis
+            </span>
           </Link>
         </div>
 
         <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          <motion.div style={{ backgroundColor: textColor }} className="w-6 h-0.5 mb-1.5 transition-colors"></motion.div>
-          <motion.div style={{ backgroundColor: textColor }} className="w-6 h-0.5 mb-1.5 transition-colors"></motion.div>
-          <motion.div style={{ backgroundColor: textColor }} className="w-6 h-0.5 transition-colors"></motion.div>
+          <div className={`w-6 h-0.5 mb-1.5 transition-colors duration-500 ${isScrolled ? "bg-stone-900" : "bg-white"}`}></div>
+          <div className={`w-6 h-0.5 mb-1.5 transition-colors duration-500 ${isScrolled ? "bg-stone-900" : "bg-white"}`}></div>
+          <div className={`w-6 h-0.5 transition-colors duration-500 ${isScrolled ? "bg-stone-900" : "bg-white"}`}></div>
         </button>
       </div>
       

@@ -48,7 +48,7 @@ export default function Cursor() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+      className="fixed top-0 left-0 w-3 h-3 rounded-full pointer-events-none z-[9999] backdrop-invert backdrop-grayscale"
       style={{
         x: mouseX,
         y: mouseY,

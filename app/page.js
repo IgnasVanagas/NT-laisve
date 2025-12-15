@@ -5,6 +5,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Map from "./components/Map";
 import GalleryCarousel from "./components/GalleryCarousel";
+import DeveloperSection from "./components/DeveloperSection";
+import ConstructionTimeline from "./components/ConstructionTimeline";
+import FAQ from "./components/FAQ";
 
 // Placeholder components for icons
 const IconCheck = () => (
@@ -33,14 +36,6 @@ export default function HomePage() {
             <h1 className="text-6xl md:text-8xl lg:text-9xl font-display font-medium mb-12 leading-tight">
               Ramybė <br/> miesto ritmu
             </h1>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/apartamentai" className="px-8 py-4 bg-white text-stone-900 uppercase tracking-widest text-sm hover:bg-primary hover:text-white transition-colors min-w-[200px] rounded-full text-center">
-                Rinktis
-              </Link>
-              <Link href="#susisiekti" className="px-8 py-4 border border-white text-white uppercase tracking-widest text-sm hover:bg-primary hover:border-primary transition-colors min-w-[200px] rounded-full text-center">
-                Susisiekti
-              </Link>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -136,96 +131,96 @@ export default function HomePage() {
          </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="susisiekti" className="py-24 bg-cream">
+      <DeveloperSection />
+      <ConstructionTimeline />
+      <FAQ />
+
+      {/* Footer with Contact Form */}
+      <footer id="kontaktai" className="bg-[#2C241F] text-white py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-              <h3 className="text-4xl font-display text-stone-900 mb-8">Susisiekite</h3>
-              <p className="text-stone-600 mb-12">
-                Tai pirmas žingsnis link tavo svajonės. Užpildykite formą ir mes su jumis susisieksime.
-              </p>
+          {/* Title */}
+          <h2 className="text-3xl md:text-5xl font-display text-center mb-20">
+            Kviečiame susisiekti ir atrasti <br/> Kauną iš geriausios pusės!
+          </h2>
+
+          {/* Contact Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+            
+            {/* Left: Person (4 cols) */}
+            <div className="lg:col-span-4">
+              <div className="w-48 h-48 bg-stone-800 rounded-full overflow-hidden mb-8">
+                 <img 
+                  src="/uploads/image.png" 
+                  alt="Oskaras Šulskis" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="text-2xl font-display mb-2">Oskaras Šulskis</h3>
+              <p className="text-stone-400 text-sm uppercase tracking-wider mb-6">Pardavimų vadovas</p>
+              <a href="tel:+37060000000" className="block text-lg hover:text-primary transition-colors mb-2">+370 600 00000</a>
+              <a href="mailto:info@alejosnamai.lt" className="block text-lg hover:text-primary transition-colors">info@alejosnamai.lt</a>
               
-              <div className="flex items-center space-x-8 mb-8">
-                <div className="w-48 h-48 bg-stone-300 rounded-full overflow-hidden shrink-0">
-                   <img 
-                    src="/uploads/image.png" 
-                    alt="Oskaras Šulskis" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="font-display text-2xl text-stone-900">Oskaras Šulskis</p>
-                  <p className="text-sm text-stone-500 uppercase tracking-wider">Pardavimų vadovas</p>
-                  <a href="tel:+37060000000" className="block mt-2 text-stone-900 hover:text-primary transition-colors">+370 600 00000</a>
-                  <a href="mailto:info@alejosnamai.lt" className="block text-stone-900 hover:text-primary transition-colors">info@alejosnamai.lt</a>
-                </div>
+              <div className="flex gap-4 mt-8">
+                <a href="#" className="text-stone-500 hover:text-white transition-colors">Facebook</a>
+                <a href="#" className="text-stone-500 hover:text-white transition-colors">Instagram</a>
               </div>
             </div>
 
-            <div className="bg-white p-8 md:p-12 shadow-xl shadow-stone-200/50 rounded-3xl">
+            {/* Right: Form (8 cols) */}
+            <div className="lg:col-span-8">
               <form className="space-y-6">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">Jūsų vardas*</label>
-                  <input type="text" className="w-full bg-cream border-0 px-4 py-3 rounded-xl focus:ring-2 focus:ring-stone-900 transition-colors" placeholder="Vardenis Pavardenis" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">El. paštas*</label>
-                  <input type="email" className="w-full bg-cream border-0 px-4 py-3 rounded-xl focus:ring-2 focus:ring-stone-900 transition-colors" placeholder="vardas@pastas.lt" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">Telefono nr.*</label>
-                  <input type="tel" className="w-full bg-cream border-0 px-4 py-3 rounded-xl focus:ring-2 focus:ring-stone-900 transition-colors" placeholder="+370 600 00000" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">Jūsų žinutė</label>
-                  <textarea rows="4" className="w-full bg-cream border-0 px-4 py-3 rounded-xl focus:ring-2 focus:ring-stone-900 transition-colors" placeholder="Sveiki, domina..."></textarea>
-                </div>
-                <button type="submit" className="w-full bg-primary text-white py-4 uppercase tracking-widest text-sm hover:bg-stone-900 transition-colors rounded-full">
-                  Išsiųsti užklausą
-                </button>
+                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                   <div>
+                     <label className="block text-xs uppercase tracking-widest text-stone-500 mb-3">Vardas*</label>
+                     <input type="text" className="w-full bg-stone-800/30 border border-stone-700/50 text-white px-6 py-4 rounded-full focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" />
+                   </div>
+                   <div>
+                     <label className="block text-xs uppercase tracking-widest text-stone-500 mb-3">El. paštas*</label>
+                     <input type="email" className="w-full bg-stone-800/30 border border-stone-700/50 text-white px-6 py-4 rounded-full focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" />
+                   </div>
+                   <div>
+                     <label className="block text-xs uppercase tracking-widest text-stone-500 mb-3">Telefonas*</label>
+                     <input type="tel" className="w-full bg-stone-800/30 border border-stone-700/50 text-white px-6 py-4 rounded-full focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" />
+                   </div>
+                 </div>
+                 
+                 <div>
+                   <label className="block text-xs uppercase tracking-widest text-stone-500 mb-3">Žinutė</label>
+                   <textarea rows="4" className="w-full bg-stone-800/30 border border-stone-700/50 text-white px-6 py-4 rounded-3xl focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all resize-none"></textarea>
+                 </div>
+
+                 {/* Checkboxes */}
+                 <div className="space-y-6 pt-4">
+                    <label className="flex items-start gap-4 cursor-pointer group max-w-2xl">
+                       <div className="w-5 h-5 border border-stone-600 rounded flex items-center justify-center mt-0.5 group-hover:border-primary transition-colors shrink-0"></div>
+                       <span className="text-xs text-stone-500 group-hover:text-stone-400 transition-colors leading-relaxed">
+                         Sutinku, kad UAB „Alėjos namai“ tvarkytų aukščiau prašomus mano asmens duomenis atsakymo į užklausas parengimo tikslais.
+                       </span>
+                    </label>
+                 </div>
+
+                 <div className="pt-8">
+                   <button type="submit" className="flex items-center gap-6 text-white group">
+                     <span className="uppercase tracking-widest text-sm font-medium">Siųsti</span>
+                     <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center group-hover:bg-white group-hover:text-primary transition-all duration-300 transform group-hover:scale-110">
+                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                     </div>
+                   </button>
+                 </div>
               </form>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="bg-[#2C241F] text-white py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-            <div className="col-span-1 md:col-span-2">
-              <div className="mb-6 relative w-64 h-24">
-                <img 
-                  src="/uploads/Logo-B-AN.png" 
-                  alt="Alėjos namai" 
-                  className="object-contain object-left w-full h-full"
-                />
-              </div>
-              <p className="text-stone-400 max-w-sm">
-                Išskirtiniai apartamentai miesto širdyje tiems, kurie vertina kokybę ir ramybę.
-              </p>
-            </div>
-            <div>
-              <h5 className="text-sm font-sans uppercase tracking-widest text-stone-500 mb-6">Navigacija</h5>
-              <ul className="space-y-4 text-stone-300">
-                <li><Link href="#apartamentai" className="hover:text-primary transition-colors">Apartamentai</Link></li>
-                <li><Link href="#apie" className="hover:text-primary transition-colors">Apie projektą</Link></li>
-                <li><Link href="#vieta" className="hover:text-primary transition-colors">Vieta</Link></li>
-                <li><Link href="#kontaktai" className="hover:text-primary transition-colors">Kontaktai</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h5 className="text-sm font-sans uppercase tracking-widest text-stone-500 mb-6">Kontaktai</h5>
-              <ul className="space-y-4 text-stone-300">
-                <li>Laisvės al. 72b, Kaunas</li>
-                <li>+370 600 00000</li>
-                <li>info@alejosnamai.lt</li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-stone-500">
-            <p>&copy; 2025 Alėjos namai. Visos teisės saugomos.</p>
+          {/* Bottom Footer */}
+          <div className="border-t border-stone-800 pt-12 flex flex-col md:flex-row justify-between items-end gap-8 opacity-60 hover:opacity-100 transition-opacity">
+             <div className="w-48">
+                <img src="/uploads/Logo-B-AN.png" alt="Alėjos namai" className="w-full" />
+             </div>
+             
+             <div className="flex gap-8 text-xs text-stone-500 uppercase tracking-wider">
+               <Link href="#" className="hover:text-white transition-colors">Privatumo politika</Link>
+               <span>&copy; 2025 Alėjos namai</span>
+             </div>
           </div>
         </div>
       </footer>
