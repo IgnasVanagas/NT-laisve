@@ -71,7 +71,7 @@ export default function ScrollProgress() {
 
        {/* The Liquid Fill - Anchored to top, fills down */}
        <motion.div
-         className="w-full bg-primary origin-top rounded-b-full relative pointer-events-none"
+         className="w-1.5 mx-auto bg-primary origin-top rounded-b-full relative pointer-events-none"
          style={{ height }}
        >
           {/* Handle visual at the bottom of the liquid */}

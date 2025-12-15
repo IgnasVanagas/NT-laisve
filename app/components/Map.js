@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 const containerStyle = {
   width: '100%',
   height: '100%',
-  borderRadius: '1.5rem' // rounded-3xl
+  borderRadius: '0'
 };
 
 // Laisvės al. 72b, Kaunas coordinates
@@ -21,89 +21,46 @@ const mapOptions = {
   styles: [
     {
       "elementType": "geometry",
-      "stylers": [{ "color": "#F2ECDA" }] // cream
+      "stylers": [{ "color": "#2C241F" }]
     },
     {
-      "elementType": "labels.icon",
+      "elementType": "labels",
       "stylers": [{ "visibility": "off" }]
     },
     {
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#616161" }]
-    },
-    {
-      "elementType": "labels.text.stroke",
-      "stylers": [{ "color": "#F2ECDA" }]
-    },
-    {
-      "featureType": "administrative.land_parcel",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#bdbdbd" }]
-    },
-    {
-      "featureType": "poi",
-      "elementType": "geometry",
-      "stylers": [{ "color": "#eeeeee" }]
-    },
-    {
-      "featureType": "poi",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#757575" }]
-    },
-    {
       "featureType": "poi.park",
       "elementType": "geometry",
-      "stylers": [{ "color": "#e5e5e5" }]
-    },
-    {
-      "featureType": "poi.park",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#9e9e9e" }]
+      "stylers": [{ "color": "#26201b" }]
     },
     {
       "featureType": "road",
       "elementType": "geometry",
-      "stylers": [{ "color": "#ffffff" }]
+      "stylers": [{ "color": "#382e28" }]
     },
     {
-      "featureType": "road.arterial",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#757575" }]
-    },
-    {
-      "featureType": "road.highway",
-      "elementType": "geometry",
-      "stylers": [{ "color": "#dadada" }]
+      "featureType": "road",
+      "elementType": "geometry.stroke",
+      "stylers": [{ "color": "#212a37" }]
     },
     {
       "featureType": "road.highway",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#616161" }]
-    },
-    {
-      "featureType": "road.local",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#9e9e9e" }]
-    },
-    {
-      "featureType": "transit.line",
       "elementType": "geometry",
-      "stylers": [{ "color": "#e5e5e5" }]
+      "stylers": [{ "color": "#746855" }]
     },
     {
-      "featureType": "transit.station",
+      "featureType": "road.highway",
+      "elementType": "geometry.stroke",
+      "stylers": [{ "color": "#1f2835" }]
+    },
+    {
+      "featureType": "transit",
       "elementType": "geometry",
-      "stylers": [{ "color": "#eeeeee" }]
+      "stylers": [{ "color": "#2f3948" }]
     },
     {
       "featureType": "water",
       "elementType": "geometry",
-      "stylers": [{ "color": "#c9c9c9" }]
-    },
-    {
-      "featureType": "water",
-      "elementType": "labels.text.fill",
-      "stylers": [{ "color": "#9e9e9e" }]
+      "stylers": [{ "color": "#17263c" }]
     }
   ]
 };

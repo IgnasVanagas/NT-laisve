@@ -16,26 +16,32 @@ export default function HomePage() {
     <main className="bg-cream text-stone-800 font-sans selection:bg-primary selection:text-white">
       
       {/* Hero Section */}
-      <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen min-h-[600px] flex items-center overflow-hidden">
         {/* Background Image Placeholder */}
         <div className="absolute inset-0 bg-stone-200">
            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-90" />
            <div className="absolute inset-0 bg-black/20" />
         </div>
 
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <p className="text-sm md:text-base uppercase tracking-[0.2em] mb-4 opacity-90">Poilsis miesto širdyje</p>
-          <h1 className="text-5xl md:text-7xl font-display font-medium mb-8 leading-tight">
-            Turėk nuosavą <br/> ramybės oazę
-          </h1>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/apartamentai" className="px-8 py-4 bg-white text-stone-900 uppercase tracking-widest text-sm hover:bg-primary hover:text-white transition-colors min-w-[200px] rounded-full">
-              Rinktis
-            </Link>
-            <Link href="#susisiekti" className="px-8 py-4 border border-white text-white uppercase tracking-widest text-sm hover:bg-primary hover:border-primary transition-colors min-w-[200px] rounded-full">
-              Susisiekti
-            </Link>
-          </div>
+        <div className="relative z-10 text-white px-6 max-w-7xl mx-auto w-full">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="max-w-4xl"
+          >
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-display font-medium mb-12 leading-tight">
+              Ramybė <br/> miesto ritmu
+            </h1>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/apartamentai" className="px-8 py-4 bg-white text-stone-900 uppercase tracking-widest text-sm hover:bg-primary hover:text-white transition-colors min-w-[200px] rounded-full text-center">
+                Rinktis
+              </Link>
+              <Link href="#susisiekti" className="px-8 py-4 border border-white text-white uppercase tracking-widest text-sm hover:bg-primary hover:border-primary transition-colors min-w-[200px] rounded-full text-center">
+                Susisiekti
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -106,39 +112,28 @@ export default function HomePage() {
       </section>
 
       {/* Gallery / Visualizations */}
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h3 className="text-4xl font-display text-stone-900 mb-4">Galerija</h3>
-            <p className="text-stone-500 uppercase tracking-widest text-sm">Vizualizacijos</p>
-          </div>
-
-          <GalleryCarousel />
-        </div>
+      <section className="bg-cream">
+        <GalleryCarousel />
       </section>
 
       {/* Location Section */}
-      <section id="vieta" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div className="order-2 md:order-1 relative h-[500px] bg-stone-100 rounded-3xl overflow-hidden shadow-lg">
-               <Map />
-            </div>
-            <div className="order-1 md:order-2">
+      <section id="vieta" className="relative h-[700px] w-full overflow-hidden">
+         <div className="absolute inset-0">
+            <Map />
+         </div>
+         {/* Gradient overlay to make text readable */}
+         <div className="absolute inset-0 bg-gradient-to-r from-[#2C241F] via-transparent to-transparent pointer-events-none" />
+         
+         <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex items-center">
+            <div className="max-w-xl text-white">
               <p className="text-primary uppercase tracking-widest text-sm mb-4">Vieta mieste</p>
-              <h3 className="text-4xl font-display text-stone-900 mb-6">Lokacija, kurios nereikia pristatyti</h3>
-              <p className="text-stone-600 leading-relaxed mb-8">
-                Čia laikas teka lėčiau, o ramybė tampa kasdieniu palydovu. 
-                Nebelieka jausmo, jog ką nors praleidai, nes viskas pasiekiama ranka. 
-                Kultūra, restoranai, parkai – viskas aplink tave.
-                Namai ten, kur širdis, kur nėra nerimo ir chaoso.
+              <h3 className="text-5xl md:text-6xl font-display mb-6">Tik 2 gatvės <br/> iki centro</h3>
+              <p className="text-stone-300 leading-relaxed mb-8 text-lg">
+                Puikiai išvystyta infrastruktūra užtikrina kasdienį komfortą.
+                Viskas pasiekiama ranka.
               </p>
-              <Link href="#apartamentai" className="inline-block border-b border-stone-900 pb-1 text-stone-900 uppercase tracking-widest text-sm hover:text-primary hover:border-primary transition-colors">
-                Rinktis apartamentus
-              </Link>
             </div>
-          </div>
-        </div>
+         </div>
       </section>
 
       {/* Contact Section */}
@@ -196,11 +191,11 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-white py-16">
+      <footer className="bg-[#2C241F] text-white py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-2">
-              <div className="mb-6 relative w-40 h-12">
+              <div className="mb-6 relative w-64 h-24">
                 <img 
                   src="/uploads/Logo-B-AN.png" 
                   alt="Alėjos namai" 

@@ -18,16 +18,21 @@ export default function GalleryCarousel() {
     target: targetRef,
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-85%"]);
+  // Adjust the end percentage to ensure the last image is fully visible but not overscrolled
+  // Increased to -80% to allow full scroll
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-80%"]);
 
   return (
     <div ref={targetRef} className="relative h-[300vh]">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <motion.div style={{ x }} className="flex gap-8">
+      <div className="sticky top-0 flex flex-col justify-center h-screen overflow-hidden bg-cream">
+        <div className="max-w-7xl mx-auto px-6 w-full mb-8">
+          <h3 className="text-4xl font-display text-stone-900 text-center">Galerija</h3>
+        </div>
+        <motion.div style={{ x }} className="flex gap-8 pl-[10vw] md:pl-[20vw]">
           {images.map((src, index) => (
             <div 
               key={index} 
-              className="min-w-[80vw] md:min-w-[600px] h-[50vh] md:h-[600px] relative rounded-3xl overflow-hidden bg-stone-200"
+              className="min-w-[80vw] md:min-w-[600px] h-[50vh] md:h-[500px] relative rounded-3xl overflow-hidden bg-stone-200 shadow-lg"
             >
               <img 
                 src={src} 

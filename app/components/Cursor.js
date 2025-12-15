@@ -56,7 +56,7 @@ export default function Cursor() {
         translateY: "-50%",
       }}
       animate={{
-        scale: isHovering ? 4 : 1,
+        scale: isHovering ? 2.5 : 1,
       }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
     />
