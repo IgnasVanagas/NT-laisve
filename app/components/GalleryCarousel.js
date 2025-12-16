@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useTransform, useScroll } from "framer-motion";
 
 const images = [
@@ -14,13 +14,29 @@ const images = [
 
 export default function GalleryCarousel() {
   const targetRef = useRef(null);
+  const carouselRef = useRef(null);
+  const [width, setWidth] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: targetRef,
   });
 
-  // Adjust the end percentage to ensure the last image is fully visible but not overscrolled
-  // Increased to -80% to allow full scroll
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-80%"]);
+  useEffect(() => {
+    const handleResize = () => {
+      if (carouselRef.current) {
+        // Added extra buffer (+ 200) to ensure it scrolls fully to the end with some breathing room
+        setWidth(carouselRef.current.scrollWidth - window.innerWidth + 200);
+      }
+    };
+
+    // Initial calculation
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const x = useTransform(scrollYProgress, [0, 1], ["0px", `-${width}px`]);
 
   return (
     <div ref={targetRef} className="relative h-[300vh]">
@@ -28,7 +44,11 @@ export default function GalleryCarousel() {
         <div className="max-w-7xl mx-auto px-6 w-full mb-8">
           <h3 className="text-4xl font-display text-stone-900 text-center">Galerija</h3>
         </div>
-        <motion.div style={{ x }} className="flex gap-8 pl-[10vw] md:pl-[20vw]">
+        <motion.div 
+          ref={carouselRef} 
+          style={{ x }} 
+          className="flex gap-8 pl-[10vw] md:pl-[20vw] w-max"
+        >
           {images.map((src, index) => (
             <div 
               key={index} 
