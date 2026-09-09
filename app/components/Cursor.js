@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 export default function Cursor() {
+  const pathname = usePathname();
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -44,7 +46,7 @@ export default function Cursor() {
     };
   }, [mouseX, mouseY, isVisible]);
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname.startsWith("/apartament")) return null;
 
   return (
     <motion.div
